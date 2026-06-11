@@ -3,7 +3,10 @@ const cors    = require("cors");
 const axios   = require("axios");
 const app     = express();
 
-app.use(cors());
+app.use(cors({
+  origin: ["https://sodo-games.vercel.app", "https://sodo-games-4oqll7dop-fisehatsion.vercel.app", "http://localhost:3000"],
+  methods: ["GET","POST"],
+}));
 app.use(express.json());
 
 const CHAPA_SECRET = process.env.CHAPA_SECRET || "CHASECK_TEST-SiUFhhXthjPUXZRMHfnY3SL5EqbzbKlF";
