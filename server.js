@@ -20,7 +20,7 @@ app.post("/api/pay", async (req, res) => {
     const resp = await axios.post(`${CHAPA_URL}/transaction/initialize`, {
       amount:        String(amount),
       currency:      "ETB",
-      email:         `${userId}@sodogames.et`,
+      email:         `player${userId.replace(/[^a-zA-Z0-9]/g,"")}@gmail.com`,
       first_name:    userName || "Player",
       last_name:     "Sodo",
       tx_ref:        txRef,
